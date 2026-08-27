@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --gold-primary: #f6d365;
+    --gold-secondary: #fda085;
+    --gold-glow: rgba(255, 215, 0, 0.45);
+    --midnight-bg: #050814;
+    --card-bg: rgba(11, 19, 43, 0.72);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--midnight-bg);
+    color: #f8fafc;
+    overflow-x: hidden;
+    min-height: 100vh;
+    selection-background-color: #ffd700;
+    selection-color: #000;
+}
+
+/* Typography styles */
+.font-cinzel {
+    font-family: 'Cinzel', serif;
+}
+
+.font-serif {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Background Canvas Layers */
+#webgl-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: auto;
+}
+
+#fireworks-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.content-layer {
+    position: relative;
+    z-index: 10;
+    pointer-events: auto;
+}
+
+/* Luxury Golden Shimmer Text */
+.gold-text-gradient {
+    background: linear-gradient(135deg, #fff7d6 0%, #ffd700 35%, #ffb703 65%, #f1a208 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 25px rgba(255, 215, 0, 0.35);
+}
+
+.gold-shimmer {
+    background: linear-gradient(90deg, #fef08a 0%, #f59e0b 25%, #fffbeb 50%, #d97706 75%, #fef08a 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: goldShine 4s linear infinite;
+}
+
+@keyframes goldShine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* Glassmorphism Panels */
+.glass-panel {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.6), 0 0 20px 0 rgba(255, 215, 0, 0.08);
+}
+
+.glass-pill {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Buttons with golden glowing aura */
+.btn-gold {
+    background: linear-gradient(135deg, #fce38a 0%, #f38181 50%, #ffd700 100%);
+    background-size: 200% 200%;
+    color: #0f172a;
+    font-weight: 700;
+    box-shadow: 0 8px 25px -4px rgba(245, 158, 11, 0.5), 0 0 15px rgba(255, 215, 0, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-gold:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 12px 30px -4px rgba(245, 158, 11, 0.7), 0 0 25px rgba(255, 215, 0, 0.6);
+    background-position: right center;
+}
+
+.btn-gold:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+.btn-glass {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    color: #fef08a;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.btn-glass:hover {
+    background: rgba(255, 215, 0, 0.18);
+    border-color: rgba(255, 215, 0, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.2);
+}
+
+/* Pulse Glow Animation */
+.animate-pulse-gold {
+    animation: pulseGold 2.5s infinite;
+}
+
+@keyframes pulseGold {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 35px rgba(255, 215, 0, 0.8), 0 0 60px rgba(245, 158, 11, 0.4);
+    }
+}
+
+/* Floating animation */
+.animate-float {
+    animation: floatAnim 4s ease-in-out infinite;
+}
+
+@keyframes floatAnim {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #050814;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #d97706, #fbbf24);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #f59e0b;
+}
+
+/* Tabs */
+.active-tab {
+    position: relative;
+}
+
+.active-tab::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 15%;
+    right: 15%;
+    height: 3px;
+    background: #ffd700;
+    border-radius: 3px;
+    box-shadow: 0 0 10px #ffd700;
+}
+
+/* Decorative borders */
+.ornament-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.ornament-divider::before,
+.ornament-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.4), transparent);
+}
+
+/* Wish Cards Uniform Alignment */
+#wishes-container {
+    align-items: stretch;
+}
+
+.wish-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    min-height: 280px;
+}
+

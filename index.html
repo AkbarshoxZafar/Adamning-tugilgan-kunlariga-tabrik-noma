@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50 Yillik Oltin Yubiley Muborak, Aziz Dadamiz!</title>
+    <meta name="description" content="Adangizning 50 yoshlik qutlug' to'ylari (oltin yubileyi) uchun bag'ishlangan 3D interaktiv bayramona veb-sayt">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#fffdf0',
+                            100: '#fef9c3',
+                            200: '#fef08a',
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                            800: '#854d0e',
+                            900: '#713f12',
+                        },
+                        midnight: '#050814',
+                        navy: '#0b132b'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="bg-midnight text-slate-100 selection:bg-yellow-500 selection:text-black">
+
+    <!-- 3D WebGL Background Canvas -->
+    <div id="webgl-container"></div>
+
+    <!-- Fireworks Canvas Layer -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Success Toast Notification -->
+    <div id="toast-success" class="fixed top-6 right-6 z-50 transform translate-y-4 opacity-0 transition-all duration-500 pointer-events-none">
+        <div class="glass-panel px-6 py-4 rounded-2xl border border-yellow-400/60 shadow-2xl flex items-center space-x-3 bg-yellow-950/80">
+            <span class="text-3xl">🎉</span>
+            <div>
+                <h5 class="font-bold text-yellow-300">Tilagingiz qabul qilindi!</h5>
+                <p class="text-xs text-yellow-100">Ekranga yangi tabrik muvaffaqiyatli qo'shildi.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-40 px-4 md:px-8 py-4 pointer-events-auto">
+        <div class="max-w-7xl mx-auto flex items-center justify-between glass-panel px-6 py-3 rounded-full border border-yellow-500/20 backdrop-blur-xl">
+            <!-- Brand / Logo -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-yellow-500 via-amber-400 to-yellow-200 flex items-center justify-center text-xl shadow-lg group-hover:rotate-12 transition-transform">
+                    👑
+                </div>
+                <div>
+                    <div class="font-cinzel font-bold text-base md:text-lg gold-shimmer tracking-wider">50 YUBILEY</div>
+                    <div class="text-[10px] text-yellow-200/70 tracking-widest uppercase">Oltin Umr Fasli</div>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-300">
+                <a href="#hero" class="hover:text-yellow-400 transition-colors">3D Sahna</a>
+                <a href="#tilaklar" class="hover:text-yellow-400 transition-colors">Oltin Tilaklar</a>
+                <a href="#xotiralar" class="hover:text-yellow-400 transition-colors">Faxr-u Iftixor</a>
+                <a href="#doska" class="hover:text-yellow-400 transition-colors">She'rlar Doskasi</a>
+            </nav>
+
+            <!-- Quick Action Buttons -->
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <button id="btn-toggle-auto-fireworks" class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold flex items-center space-x-1.5 hover:bg-yellow-500/20 transition-all border border-yellow-400/50 text-yellow-300 shadow-sm" title="Avtomatik salyutni yoqish / o'chirish">
+                    <span class="auto-fw-icon text-sm">✨</span>
+                    <span class="auto-fw-text hidden sm:inline">Avto Salyut: Yoqiq</span>
+                </button>
+                <button id="btn-toggle-music" class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold flex items-center space-x-1.5 hover:bg-yellow-500/20 transition-all border border-white/10" title="Musiqani yoqish/o'chirish">
+                    <span class="music-icon text-sm">🎵</span>
+                    <span class="music-text hidden sm:inline">Musiqa</span>
+                </button>
+                <button id="btn-edit-name" class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold flex items-center space-x-1.5 hover:bg-yellow-500/20 transition-all border border-white/10 text-yellow-300" title="Adangizning ismini moslashtirish">
+                    <span>✏️</span>
+                    <span class="hidden sm:inline">Ismni kiritish</span>
+                </button>
+                <button id="btn-launch-fireworks" class="btn-gold px-4 py-1.5 rounded-full text-xs font-bold shadow-md" title="Mushaklar otish">
+                    🎆 Salyut
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Layer -->
+    <main class="content-layer">
+
+        <!-- HERO SECTION / 3D STAGE -->
+        <section id="hero" class="min-h-screen flex flex-col justify-between pt-28 pb-12 px-4 relative">
+            <div class="max-w-4xl mx-auto text-center mt-6">
+                <!-- Royal Ribbon Badge -->
+                <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glass-pill border border-yellow-400/40 mb-4 shadow-lg animate-float">
+                    <span class="text-yellow-400 text-sm">✦</span>
+                    <span class="text-xs md:text-sm font-semibold tracking-widest text-yellow-300 uppercase">Qutlug' 50 Yillik Yubiley</span>
+                    <span class="text-yellow-400 text-sm">✦</span>
+                </div>
+
+                <!-- Main Hero Heading -->
+                <h1 class="font-cinzel text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-4 leading-tight">
+                    TUG'ILGAN KUNINGIZ MUBORAK BO'LSIN, <br class="hidden sm:inline">
+                    <span class="gold-text-gradient dad-name-display drop-shadow-lg">AZIZ DADAMIZ!</span>
+                </h1>
+
+                <!-- Subtitle / Dedication -->
+                <p class="font-serif italic text-base sm:text-xl text-yellow-100/90 max-w-2xl mx-auto leading-relaxed drop-shadow">
+                    "50 yillik barokatli va sharafli umr yo'lingiz qutlug' bo'lsin! Boshimizda doimo sog'-omon, viqorli tog'imiz bo'lib yuring!"
+                </p>
+            </div>
+
+            <!-- 3D Interactive Control Dock -->
+            <div class="max-w-xl mx-auto w-full px-4 mb-4">
+                <div class="glass-panel p-3 sm:p-4 rounded-3xl border border-yellow-500/30 flex flex-wrap items-center justify-center gap-3 shadow-2xl backdrop-blur-2xl">
+                    <!-- Blow Candle Primary Button -->
+                    <button id="btn-blow-candle" class="btn-gold px-6 py-3 rounded-2xl text-sm sm:text-base font-bold flex items-center space-x-2 animate-pulse-gold">
+                        <span class="text-xl">🎂</span>
+                        <span>Shamlarni O'chiring!</span>
+                    </button>
+
+                    <!-- Camera View Switchers -->
+                    <div class="flex items-center space-x-1 bg-black/40 p-1 rounded-2xl border border-white/10">
+                        <button data-cam-mode="hero" class="px-3 py-2 rounded-xl text-xs font-semibold bg-yellow-500/30 border border-yellow-400 text-yellow-300 transition-all">
+                            🌟 50 Raqami
+                        </button>
+                        <button data-cam-mode="cake" class="px-3 py-2 rounded-xl text-xs font-semibold text-gray-300 hover:text-white transition-all">
+                            🎂 Tort
+                        </button>
+                        <button data-cam-mode="wishes" class="px-3 py-2 rounded-xl text-xs font-semibold text-gray-300 hover:text-white transition-all">
+                            🌌 Keng sahna
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Hint -->
+                <div class="text-center mt-3 text-xs text-yellow-200/60 font-medium flex items-center justify-center space-x-2">
+                    <span>✨ Sahnani sichqoncha yoki barmoq bilan aylantiring</span>
+                    <span>•</span>
+                    <span>Mushak otish uchun ekranga bosing</span>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="text-center">
+                <a href="#tilaklar" class="inline-flex flex-col items-center text-xs text-yellow-400/80 hover:text-yellow-300 transition-colors animate-bounce">
+                    <span>Oltin Tilaklarni O'qish</span>
+                    <span class="text-lg">↓</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- SECTION 2: HEARTFELT WISHES & POETRY -->
+        <section id="tilaklar" class="py-24 px-4 max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold text-yellow-400 uppercase tracking-widest">Yurakdan Chiqqan So'zlar</span>
+                <h2 class="font-cinzel text-3xl sm:text-4xl font-bold gold-text-gradient mt-2">Oltin Tilaklar va Ehtirom</h2>
+                <div class="ornament-divider max-w-xs mx-auto text-yellow-400">✦ 👑 ✦</div>
+                <p class="text-gray-300 text-sm sm:text-base max-w-2xl mx-auto">
+                    50 yosh — umrning eng fayzli, donolik va hurmatga to'la oltin fasli. Sizga bo'lgan cheksiz mehrimiz va ehtiromimiz izhori.
+                </p>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="flex items-center justify-center space-x-2 sm:space-x-4 mb-10 overflow-x-auto pb-2">
+                <button data-tab="farzandlar" class="active-tab bg-yellow-500 text-slate-950 font-bold px-5 py-2.5 rounded-2xl text-xs sm:text-sm transition-all shadow-md">
+                    👨‍👩‍👧‍👦 Farzandlar Izhori
+                </button>
+                <button data-tab="sherlar" class="bg-white/10 text-white hover:bg-white/20 font-bold px-5 py-2.5 rounded-2xl text-xs sm:text-sm transition-all">
+                    📜 Ota Haqida She'rlar
+                </button>
+                <button data-tab="duolar" class="bg-white/10 text-white hover:bg-white/20 font-bold px-5 py-2.5 rounded-2xl text-xs sm:text-sm transition-all">
+                    🤲 Duolar va Hikmatlar
+                </button>
+            </div>
+
+            <!-- TAB 1: Farzandlar Izhori -->
+            <div id="tab-farzandlar" class="tab-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass-panel p-8 rounded-3xl border border-yellow-500/30 relative overflow-hidden">
+                        <div class="text-4xl mb-4">🏔️</div>
+                        <h3 class="text-2xl font-bold text-yellow-300 font-serif mb-3">Suyukli va Qadrdon Otajonimiz!</h3>
+                        <p class="text-gray-200 leading-relaxed text-sm sm:text-base space-y-3">
+                            Siz bizning hayotimizdagi eng mustahkam suyanchimiz, qadami qutlug' rahbarimiz va yo'lchirog'imizsiz.
+                            Bizning har bir muvaffaqiyatimiz, erishgan yutuqlarimiz ortida sizning mashaqqatli mehnatingiz, beqiyos sabringiz va kecha-yu kunduz qilgan duolaringiz mujassam.
+                        </p>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-yellow-200/80">
+                            <span>Sizni cheksiz yaxshi ko'ruvchi farzandlaringiz</span>
+                            <span>❤️ 50 Yillik Yubiley</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-8 rounded-3xl border border-yellow-500/30 relative overflow-hidden">
+                        <div class="text-4xl mb-4">👑</div>
+                        <h3 class="text-2xl font-bold text-yellow-300 font-serif mb-3">Umringiz Ziyoda Bo'lsin!</h3>
+                        <p class="text-gray-200 leading-relaxed text-sm sm:text-base space-y-3">
+                            Bugun 50 yillik qutlug' dovonni bosib o'tayotganingizda, Yaratgandan sizga mustahkam sog'lik, oilaviy xotirjamlik, qalbingizga cheksiz quvonch va uzoq umr so'raymiz.
+                            Xonadonimiz to'rida onajonimiz bilan birga qo'sha-qariyb, nabiralar va chevaralarning to'y-u tomoshalarini ko'rib yuring!
+                        </p>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-yellow-200/80">
+                            <span>Baxtimizga doim omon bo'ling!</span>
+                            <span>🌟 Qutlug' Bayram</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: Ota Haqida She'rlar -->
+            <div id="tab-sherlar" class="tab-content hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass-panel p-8 rounded-3xl border border-yellow-500/30 relative font-serif italic text-yellow-100 text-base sm:text-lg leading-loose">
+                        <span class="text-yellow-400 text-3xl font-cinzel block not-italic mb-2">📜 Oltin Davr Qasidasi</span>
+                        "Boshimizda soyabon bo'ling doimo,<br>
+                        Ko'nglimizga iftixor, or-u nomussiz.<br>
+                        Ellik yoshga to'libsiz, qutlug' bo'lsin bayram,<br>
+                        Biz uchun dunyoda eng buyuk zotsiz!"
+                    </div>
+
+                    <div class="glass-panel p-8 rounded-3xl border border-yellow-500/30 relative font-serif italic text-yellow-100 text-base sm:text-lg leading-loose">
+                        <span class="text-yellow-400 text-3xl font-cinzel block not-italic mb-2">💎 Viqorli Tog'im</span>
+                        "Tog'lar ham egilar sizning sha'ningizga,<br>
+                        Mehr to'la har bir aytgan kalomingizga.<br>
+                        50 yosh — bu donolik, baraka fasli,<br>
+                        Oldimizda bo'ling doim sog' salomat."
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: Duolar va Hikmatlar -->
+            <div id="tab-duolar" class="tab-content hidden">
+                <div class="glass-panel p-8 rounded-3xl border border-yellow-500/30 text-center max-w-3xl mx-auto">
+                    <div class="text-5xl mb-4">🤲</div>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-yellow-300 font-serif mb-4">Ezgu Duolarimiz va Niyatlarimiz</h3>
+                    <p class="text-gray-200 text-base sm:text-lg leading-relaxed mb-6">
+                        "Alloh taolo umringizga, rizqingizga va kasb-u koringizga behisob baraka ato etsin. 
+                        Taningiz doimo sog', umringiz uzoq, martabangiz bundanda ulug' bo'lsin. 
+                        Har bir bosgan qadamingiz xayrli, qilgan duolaringiz esa farzandlaringiz kamoli uchun qabul bo'lsin!"
+                    </p>
+                    <div class="inline-block px-6 py-2 rounded-full bg-yellow-500/20 text-yellow-300 font-semibold text-sm border border-yellow-500/40">
+                        Omin, Robbil A'lamiyn! 🤲
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: EHTIROM VA IFTIXOR BURCHAGI -->
+        <section id="xotiralar" class="py-24 px-4 max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-xs font-bold text-yellow-400 uppercase tracking-widest">Cheksiz Hurmat va Minnatdorchilik</span>
+                    <h2 class="font-cinzel text-3xl sm:text-4xl font-bold gold-text-gradient mt-2">Oilamizning Faxr-u Iftixori</h2>
+                    <p class="text-gray-300 text-sm sm:text-base mt-2 max-w-xl leading-relaxed">
+                        Dadamizning 50 yillik barokatli umr yo'li, oilamiz baxti va farzandlar iftixori bo'lgan yuksak fazilatlari e'tirofi.
+                    </p>
+                </div>
+
+                <!-- Add Custom Photo Button -->
+                <div class="mt-4 md:mt-0">
+                    <label for="photo-file-input" class="btn-glass px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center space-x-2 cursor-pointer shadow-lg inline-block">
+                        <span>📸</span>
+                        <span>O'z Rasmingizni Qo'shish</span>
+                    </label>
+                    <input type="file" id="photo-file-input" accept="image/*" class="hidden">
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div id="gallery-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Injected via JavaScript -->
+            </div>
+        </section>
+
+        <!-- SECTION 4: INTERACTIVE WISHES BOARD -->
+        <section id="doska" class="py-24 px-4 max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold text-yellow-400 uppercase tracking-widest">Yaqinlar Izhori</span>
+                <h2 class="font-cinzel text-3xl sm:text-4xl font-bold gold-text-gradient mt-2">She'rlar</h2>
+                <div class="ornament-divider max-w-xs mx-auto text-yellow-400">✦ ✉️ ✦</div>
+                <p class="text-gray-300 text-sm sm:text-base max-w-xl mx-auto">
+
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left: Wish Submission Form -->
+                <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-yellow-500/30 lg:col-span-1 h-fit sticky top-28 shadow-xl">
+                    <h3 class="text-xl font-bold text-yellow-300 font-serif mb-2 flex items-center space-x-2">
+                        <span>✍️</span>
+                        <span>She'r Qoldirish</span>
+                    </h3>
+                    <p class="text-xs text-gray-300 mb-6">
+                        O'zingiz hoxlagan she'rni yozing, ular darhol doskada aks etadi!
+                    </p>
+
+                    <form id="wish-form" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-yellow-200 mb-1">Kim nomidan? (Ixtiyoriy) *</label>
+                            <input type="text" id="wish-author" required placeholder="Masalan: Farzandlaringiz nomidan" class="w-full bg-black/40 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-yellow-400">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-yellow-200 mb-1">Nomi</label>
+                            <input type="text" id="wish-role" placeholder="Masalan: She'r" class="w-full bg-black/40 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-yellow-400">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-yellow-200 mb-1">Tabrik va Dil So'zingiz *</label>
+                            <textarea id="wish-text" required rows="4" placeholder="50 yoshingiz muborak bo'lsin, Dada..." class="w-full bg-black/40 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-yellow-400 resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-gold w-full py-3 rounded-xl text-sm font-bold flex items-center justify-center space-x-2">
+                            <span>🚀</span>
+                            <span>Tabrikni Yuborish</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right: Dynamic Wishes Feed -->
+                <div class="lg:col-span-2 space-y-4">
+                    <div id="wishes-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+                        <!-- Injected dynamically via main.js -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="py-12 px-4 border-t border-white/10 glass-panel mt-12 text-center text-xs text-gray-400">
+            <div class="max-w-4xl mx-auto space-y-3">
+                <div class="font-cinzel text-lg gold-shimmer font-bold">
+                    50 YOSH — QUTLUG' OLTIN YUBILEY
+                </div>
+                <p class="text-gray-300 text-sm">
+                    "Oila — eng buyuk davlat, ota esa uning mustahkam qalqonidir."
+                </p>
+                <div class="text-yellow-400/70 pt-4">
+                    Cheksiz ehtirom va mehr bilan farzandlaringiz tomonidan yaratildi ❤️
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- CELEBRATION MODAL (Appears on candle blowing) -->
+    <div id="celebration-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden transition-all duration-500">
+        <div class="glass-panel p-8 sm:p-10 rounded-3xl border-2 border-yellow-400 max-w-lg w-full text-center relative overflow-hidden shadow-2xl animate-float">
+            <!-- Background Glow -->
+            <div class="absolute -top-20 -left-20 w-48 h-48 bg-yellow-500/30 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-20 -right-20 w-48 h-48 bg-red-500/30 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="text-6xl mb-4 animate-bounce">🎉</div>
+            <h3 class="font-cinzel text-3xl font-extrabold gold-text-gradient mb-2">50 YOSHINGIZ MUBORAK!</h3>
+            <p class="text-lg text-yellow-200 font-serif italic mb-6">
+                Barcha ezgu niyatlaringiz va duolaringiz ijobat bo'lsin, <span class="dad-name-display font-bold">Aziz Dadamiz</span>!
+            </p>
+
+            <div class="p-4 rounded-2xl bg-white/5 border border-yellow-500/30 mb-6 text-sm text-gray-200 leading-relaxed">
+                Yuz yoshga kiring, boshimizda doimo sog'-omon va ro'zg'orimizning fayzli posboni bo'lib yuring! Farzandlar va nabiralar rohatini ko'ring!
+            </div>
+
+            <div class="flex items-center justify-center space-x-3">
+                <button id="btn-relight-candle" class="btn-glass px-5 py-2.5 rounded-xl text-xs font-bold">
+                    🕯️ Shamni qayta yoqish
+                </button>
+                <button id="btn-close-modal" class="btn-gold px-6 py-2.5 rounded-xl text-xs font-bold">
+                    Rahmat, qabul bo'lsin! 🤲
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/audio.js"></script>
+    <script src="js/fireworks.js"></script>
+    <script src="js/scene3d.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
